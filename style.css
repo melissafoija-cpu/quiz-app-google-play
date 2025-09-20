@@ -880,3 +880,353 @@ body::before {
 }
 
 
+
+/* Página Inicial (Tela de Verificação) */
+.welcome-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 24px 20px;
+    text-align: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--background-dark) 0%, #1a1f24 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(1, 135, 95, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(25, 118, 210, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 111, 0, 0.1) 0%, transparent 50%);
+    animation: backgroundFloat 8s ease-in-out infinite;
+    z-index: -1;
+}
+
+.welcome-header {
+    margin-bottom: 60px;
+}
+
+.welcome-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.welcome-play-icon {
+    height: 48px;
+    width: 48px;
+    filter: drop-shadow(0 4px 12px rgba(52, 168, 83, 0.4));
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+.welcome-play-text {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-family: 'Google Sans', sans-serif;
+}
+
+.welcome-content {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.welcome-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 32px;
+    background: linear-gradient(45deg, var(--primary-blue), var(--success-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titlePulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes titlePulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.02); }
+}
+
+.welcome-description {
+    margin-bottom: 40px;
+}
+
+.welcome-description p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.welcome-description p:nth-child(1) { animation-delay: 0.2s; }
+.welcome-description p:nth-child(2) { animation-delay: 0.4s; }
+.welcome-description p:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.verify-button {
+    width: 100%;
+    max-width: 280px;
+    background: linear-gradient(135deg, var(--success-color), #2e7d32);
+    color: white;
+    border: none;
+    padding: 18px 32px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'Google Sans', sans-serif;
+    box-shadow: 0 6px 20px rgba(52, 168, 83, 0.4);
+    animation: buttonGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes buttonGlow {
+    from { box-shadow: 0 6px 20px rgba(52, 168, 83, 0.4); }
+    to { box-shadow: 0 8px 24px rgba(52, 168, 83, 0.6); }
+}
+
+.verify-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.verify-button:hover::before {
+    left: 100%;
+}
+
+.verify-button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 28px rgba(52, 168, 83, 0.5);
+}
+
+.verify-button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+
+/* Tela de Carregamento (Animação Google Play) */
+.loading-page {
+    display: none;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 24px 20px;
+    text-align: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--background-dark) 0%, #1a1f24 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.loading-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(1, 135, 95, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(25, 118, 210, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 111, 0, 0.1) 0%, transparent 50%);
+    animation: backgroundFloat 8s ease-in-out infinite;
+    z-index: -1;
+}
+
+.loading-content {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.loading-icon {
+    margin-bottom: 40px;
+}
+
+.loading-play-icon {
+    height: 80px;
+    width: 80px;
+    filter: drop-shadow(0 4px 12px rgba(52, 168, 83, 0.4));
+    animation: loadingRotate 2s linear infinite;
+}
+
+@keyframes loadingRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    margin-bottom: 32px;
+}
+
+.loading-text p {
+    font-size: 18px;
+    color: var(--text-primary);
+    font-weight: 500;
+    animation: loadingPulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes loadingPulse {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success-color), #2e7d32);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: progressShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes progressShimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.success-message {
+    animation: successFadeIn 0.8s ease-out;
+}
+
+@keyframes successFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.success-message p {
+    font-size: 18px;
+    color: var(--success-color);
+    font-weight: 600;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 4px rgba(52, 168, 83, 0.3);
+}
+
+.advance-button {
+    width: 100%;
+    max-width: 280px;
+    background: linear-gradient(135deg, var(--primary-blue), #1565c0);
+    color: white;
+    border: none;
+    padding: 18px 32px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'Google Sans', sans-serif;
+    box-shadow: 0 6px 20px rgba(25, 118, 210, 0.4);
+    animation: buttonGlow 2s ease-in-out infinite alternate;
+}
+
+.advance-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.advance-button:hover::before {
+    left: 100%;
+}
+
+.advance-button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 28px rgba(25, 118, 210, 0.5);
+}
+
+.advance-button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Responsividade para as novas telas */
+@media (max-width: 360px) {
+    .welcome-title {
+        font-size: 24px;
+    }
+    
+    .welcome-description p {
+        font-size: 14px;
+    }
+    
+    .verify-button,
+    .advance-button {
+        padding: 16px 24px;
+        font-size: 16px;
+    }
+    
+    .loading-play-icon {
+        height: 64px;
+        width: 64px;
+    }
+    
+    .loading-text p {
+        font-size: 16px;
+    }
+}
+

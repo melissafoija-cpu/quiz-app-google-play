@@ -15,8 +15,50 @@
 <body>
     <!-- Container principal da aplicação -->
     <div class="app-container">
+        <!-- Página Inicial (Tela de Verificação) -->
+        <div class="welcome-page" id="welcome-page" role="main">
+            <div class="welcome-header">
+                <div class="welcome-logo">
+                    <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="welcome-play-icon">
+                    <span class="welcome-play-text">Google Play</span>
+                </div>
+            </div>
+            
+            <div class="welcome-content">
+                <h1 class="welcome-title">🎉 Bem-vindo ao Google Play Rewards!</h1>
+                <div class="welcome-description">
+                    <p>Avalie os melhores aplicativos e ganhe recompensas exclusivas.</p>
+                    <p>Apenas alguns usuários foram selecionados para participar.</p>
+                    <p>Clique abaixo e verifique sua elegibilidade.</p>
+                </div>
+                <button class="verify-button" id="verify-button">
+                    Verificar
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela de Carregamento -->
+        <div class="loading-page" id="loading-page" role="main" aria-hidden="true">
+            <div class="loading-content">
+                <div class="loading-icon">
+                    <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="loading-play-icon">
+                </div>
+                <div class="loading-text">
+                    <p id="loading-message">Verificando sua elegibilidade...</p>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="success-message" id="success-message" style="display: none;">
+                    <p>✅ Parabéns! Você foi selecionado para avaliar nossos apps.</p>
+                    <button class="advance-button" id="advance-button">
+                        Avançar
+                    </button>
+                </div>
+            </div>
+        </div>
         <!-- Header da Play Store -->
-        <header class="play-store-header">
+        <header class="play-store-header" id="play-store-header" style="display: none;">
             <div class="header-content">
                 <div class="play-logo">
                     <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="play-logo-img">
@@ -29,7 +71,7 @@
         </header>
 
         <!-- Conteúdo principal -->
-        <main class="main-content" id="main-content">
+        <main class="main-content" id="main-content" style="display: none;">
             <!-- Cabeçalho da categoria -->
             <div class="category-header">
                 <h1 class="category-title" id="category-title">

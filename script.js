@@ -1,3 +1,61 @@
+// Controle das telas
+let currentScreen = 'welcome'; // 'welcome', 'loading', 'quiz'
+
+// Função para mostrar a tela de carregamento
+function showLoadingScreen() {
+    currentScreen = 'loading';
+    const welcomePage = document.getElementById('welcome-page');
+    const loadingPage = document.getElementById('loading-page');
+    
+    if (welcomePage) welcomePage.style.display = 'none';
+    if (loadingPage) loadingPage.style.display = 'flex';
+    
+    // Simular progresso de carregamento
+    let progress = 0;
+    const progressFill = document.getElementById('progress-fill');
+    
+    const progressInterval = setInterval(() => {
+        progress += Math.random() * 15 + 5; // Incremento aleatório entre 5-20%
+        if (progress > 100) progress = 100;
+        
+        if (progressFill) progressFill.style.width = progress + '%';
+        
+        if (progress >= 100) {
+            clearInterval(progressInterval);
+            setTimeout(() => {
+                showSuccessMessage();
+            }, 500);
+        }
+    }, 200);
+}
+
+// Função para mostrar a mensagem de sucesso
+function showSuccessMessage() {
+    const loadingMessage = document.getElementById('loading-message');
+    const progressBar = document.querySelector('.progress-bar');
+    const successMessage = document.getElementById('success-message');
+    
+    if (loadingMessage) loadingMessage.style.display = 'none';
+    if (progressBar) progressBar.style.display = 'none';
+    if (successMessage) successMessage.style.display = 'block';
+}
+
+// Função para iniciar o quiz
+function startQuiz() {
+    currentScreen = 'quiz';
+    const loadingPage = document.getElementById('loading-page');
+    const playStoreHeader = document.getElementById('play-store-header');
+    const mainContent = document.getElementById('main-content');
+    
+    if (loadingPage) loadingPage.style.display = 'none';
+    if (playStoreHeader) playStoreHeader.style.display = 'block';
+    if (mainContent) mainContent.style.display = 'flex';
+    
+    // Inicializar o quiz
+    initializeQuiz();
+}
+
+// Dados das categorias
 const categories = [
     {
         name: "Melhor Jogo de 2025",
@@ -391,4 +449,19 @@ if ('serviceWorker' in navigator) {
             });
     });
 }
+
+// Inicialização quando o DOM estiver carregado
+document.addEventListener('DOMContentLoaded', function() {
+    // Event listeners para os botões das novas telas
+    const verifyBtn = document.getElementById('verify-button');
+    const advanceBtn = document.getElementById('advance-button');
+    
+    if (verifyBtn) verifyBtn.addEventListener('click', showLoadingScreen);
+    if (advanceBtn) advanceBtn.addEventListener('click', startQuiz);
+    
+    // Inicializar o quiz se estivermos na tela do quiz
+    if (currentScreen === 'quiz') {
+        initializeQuiz();
+    }
+});
 
