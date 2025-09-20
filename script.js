@@ -465,3 +465,293 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+
+// ===== LÓGICA DAS TELAS DE SAQUE =====
+
+// Função para mostrar a tela de saque após completar o quiz
+function showCashoutPage() {
+    const mainContent = document.getElementById('main-content');
+    const cashoutPage = document.getElementById('cashout-page');
+    
+    if (mainContent) mainContent.style.display = 'none';
+    if (cashoutPage) cashoutPage.style.display = 'flex';
+    
+    // Atualizar o saldo total
+    const totalBalance = document.getElementById('total-balance');
+    if (totalBalance) {
+        totalBalance.textContent = `R$ ${totalReward.toFixed(2).replace('.', ',')}`;
+    }
+}
+
+// Função para mostrar a tela de saque via Pix
+function showPixPage() {
+    const cashoutPage = document.getElementById('cashout-page');
+    const pixPage = document.getElementById('pix-page');
+    
+    if (cashoutPage) cashoutPage.style.display = 'none';
+    if (pixPage) pixPage.style.display = 'flex';
+}
+
+// Função para mostrar a tela de Vale Presente
+function showGiftcardPage() {
+    const cashoutPage = document.getElementById('cashout-page');
+    const giftcardPage = document.getElementById('giftcard-page');
+    
+    if (cashoutPage) cashoutPage.style.display = 'none';
+    if (giftcardPage) giftcardPage.style.display = 'flex';
+    
+    // Inicializar o canvas de raspar
+    initializeScratchCard();
+}
+
+// Função para voltar à tela principal de saque
+function backToCashout() {
+    const pixPage = document.getElementById('pix-page');
+    const giftcardPage = document.getElementById('giftcard-page');
+    const cashoutPage = document.getElementById('cashout-page');
+    
+    if (pixPage) pixPage.style.display = 'none';
+    if (giftcardPage) giftcardPage.style.display = 'none';
+    if (cashoutPage) cashoutPage.style.display = 'flex';
+    
+    // Resetar formulários e erros
+    resetPixForm();
+    resetGiftcardForm();
+}
+
+// Função para processar o saque via Pix
+function processPixWithdrawal(event) {
+    event.preventDefault();
+    
+    const pixKey = document.getElementById('pix-key').value.trim();
+    
+    if (!pixKey) {
+        alert('Por favor, insira uma chave Pix válida.');
+        return;
+    }
+    
+    // Simular processamento
+    setTimeout(() => {
+        showPixError();
+    }, 1000);
+}
+
+// Função para mostrar erro do Pix
+function showPixError() {
+    const pixError = document.getElementById('pix-error');
+    if (pixError) {
+        pixError.style.display = 'block';
+        pixError.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// Função para resetar o formulário Pix
+function resetPixForm() {
+    const pixForm = document.getElementById('pix-form');
+    const pixError = document.getElementById('pix-error');
+    
+    if (pixForm) pixForm.reset();
+    if (pixError) pixError.style.display = 'none';
+    
+    // Restaurar valor padrão
+    const pixAmount = document.getElementById('pix-amount');
+    if (pixAmount) {
+        pixAmount.value = `R$ ${totalReward.toFixed(2).replace('.', ',')}`;
+    }
+}
+
+// Função para resetar o gift card
+function resetGiftcardForm() {
+    const giftcardError = document.getElementById('giftcard-error');
+    if (giftcardError) giftcardError.style.display = 'none';
+    
+    // Resetar o canvas de raspar
+    initializeScratchCard();
+}
+
+// Variáveis para o efeito de raspar
+let isScratching = false;
+let scratchCanvas = null;
+let scratchCtx = null;
+let scratchPercentage = 0;
+
+// Função para inicializar o cartão de raspar
+function initializeScratchCard() {
+    scratchCanvas = document.getElementById('scratch-canvas');
+    if (!scratchCanvas) return;
+    
+    scratchCtx = scratchCanvas.getContext('2d');
+    scratchPercentage = 0;
+    
+    // Preencher o canvas com a cor de raspagem
+    scratchCtx.fillStyle = '#9e9e9e';
+    scratchCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+    
+    // Adicionar padrão de textura
+    scratchCtx.globalCompositeOperation = 'source-atop';
+    scratchCtx.fillStyle = '#757575';
+    for (let i = 0; i < scratchCanvas.width; i += 4) {
+        for (let j = 0; j < scratchCanvas.height; j += 4) {
+            if (Math.random() > 0.5) {
+                scratchCtx.fillRect(i, j, 2, 2);
+            }
+        }
+    }
+    scratchCtx.globalCompositeOperation = 'source-over';
+    
+    // Event listeners para raspar
+    scratchCanvas.addEventListener('mousedown', startScratching);
+    scratchCanvas.addEventListener('mousemove', scratch);
+    scratchCanvas.addEventListener('mouseup', stopScratching);
+    scratchCanvas.addEventListener('mouseleave', stopScratching);
+    
+    // Suporte para touch
+    scratchCanvas.addEventListener('touchstart', handleTouchStart);
+    scratchCanvas.addEventListener('touchmove', handleTouchMove);
+    scratchCanvas.addEventListener('touchend', stopScratching);
+}
+
+// Função para iniciar o processo de raspar
+function startScratching(e) {
+    isScratching = true;
+    scratch(e);
+}
+
+// Função para parar o processo de raspar
+function stopScratching() {
+    isScratching = false;
+}
+
+// Função para raspar
+function scratch(e) {
+    if (!isScratching) return;
+    
+    const rect = scratchCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    // Criar efeito de raspagem
+    scratchCtx.globalCompositeOperation = 'destination-out';
+    scratchCtx.beginPath();
+    scratchCtx.arc(x, y, 15, 0, 2 * Math.PI);
+    scratchCtx.fill();
+    
+    // Calcular porcentagem raspada
+    calculateScratchPercentage();
+}
+
+// Função para lidar com touch start
+function handleTouchStart(e) {
+    e.preventDefault();
+    const touch = e.touches[0];
+    const mouseEvent = new MouseEvent('mousedown', {
+        clientX: touch.clientX,
+        clientY: touch.clientY
+    });
+    scratchCanvas.dispatchEvent(mouseEvent);
+}
+
+// Função para lidar com touch move
+function handleTouchMove(e) {
+    e.preventDefault();
+    const touch = e.touches[0];
+    const mouseEvent = new MouseEvent('mousemove', {
+        clientX: touch.clientX,
+        clientY: touch.clientY
+    });
+    scratchCanvas.dispatchEvent(mouseEvent);
+}
+
+// Função para calcular a porcentagem raspada
+function calculateScratchPercentage() {
+    const imageData = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height);
+    const pixels = imageData.data;
+    let transparentPixels = 0;
+    
+    for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] === 0) {
+            transparentPixels++;
+        }
+    }
+    
+    scratchPercentage = (transparentPixels / (pixels.length / 4)) * 100;
+    
+    // Se mais de 30% foi raspado, gerar código e mostrar erro
+    if (scratchPercentage > 30) {
+        generateGiftCardCode();
+        setTimeout(() => {
+            showGiftcardError();
+        }, 1500);
+    }
+}
+
+// Função para gerar código do gift card
+function generateGiftCardCode() {
+    const codeText = document.getElementById('code-text');
+    if (!codeText) return;
+    
+    // Gerar código aleatório
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let code = '';
+    for (let i = 0; i < 16; i++) {
+        if (i > 0 && i % 4 === 0) code += '-';
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    
+    codeText.textContent = code;
+}
+
+// Função para mostrar erro do gift card
+function showGiftcardError() {
+    const giftcardError = document.getElementById('giftcard-error');
+    if (giftcardError) {
+        giftcardError.style.display = 'block';
+        giftcardError.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// Função para redirecionar para pagamento de taxa
+function redirectToPayment() {
+    // Aqui seria implementado o redirecionamento para o gateway de pagamento
+    alert('Redirecionando para o pagamento da taxa...');
+    // window.location.href = 'https://gateway-pagamento.com/taxa-servico';
+}
+
+// Modificar a função loadCategory para mostrar a tela de saque no final
+const originalLoadCategory = loadCategory;
+loadCategory = function() {
+    if (currentCategoryIndex >= categories.length) {
+        showCashoutPage();
+        return;
+    }
+    originalLoadCategory();
+};
+
+// Event listeners para as novas telas
+document.addEventListener('DOMContentLoaded', function() {
+    // Botões da tela principal de saque
+    const pixOptionBtn = document.getElementById('pix-option-btn');
+    const giftcardOptionBtn = document.getElementById('giftcard-option-btn');
+    
+    if (pixOptionBtn) pixOptionBtn.addEventListener('click', showPixPage);
+    if (giftcardOptionBtn) giftcardOptionBtn.addEventListener('click', showGiftcardPage);
+    
+    // Botões de voltar
+    const pixBackBtn = document.getElementById('pix-back-btn');
+    const giftcardBackBtn = document.getElementById('giftcard-back-btn');
+    
+    if (pixBackBtn) pixBackBtn.addEventListener('click', backToCashout);
+    if (giftcardBackBtn) giftcardBackBtn.addEventListener('click', backToCashout);
+    
+    // Formulário Pix
+    const pixForm = document.getElementById('pix-form');
+    if (pixForm) pixForm.addEventListener('submit', processPixWithdrawal);
+    
+    // Botões de pagar taxa
+    const pixPayFeeBtn = document.getElementById('pix-pay-fee-btn');
+    const giftcardPayFeeBtn = document.getElementById('giftcard-pay-fee-btn');
+    
+    if (pixPayFeeBtn) pixPayFeeBtn.addEventListener('click', redirectToPayment);
+    if (giftcardPayFeeBtn) giftcardPayFeeBtn.addEventListener('click', redirectToPayment);
+});
+

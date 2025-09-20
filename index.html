@@ -146,30 +146,124 @@
             </div>
         </main>
 
-        <!-- Página de saque -->
-        <div class="cashout-page" id="cashout-page" role="main" aria-hidden="true">
+        <!-- Tela Principal de Saque -->
+        <div class="cashout-page" id="cashout-page" style="display: none;" role="main">
             <div class="cashout-background-apps"></div>
             <div class="cashout-header">
                 <div class="cashout-logo">
                     <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="cashout-play-icon">
                 </div>
-                <h2 class="cashout-title">Parabéns!</h2>
-                <p class="final-balance">
-                    Saldo Disponível: <span id="final-balance">R$ 435,43</span>
-                </p>
+                <h2 class="cashout-title">🎉 Parabéns!</h2>
+                <p class="cashout-subtitle">Seu saldo está disponível para resgate.</p>
+                <div class="total-balance">
+                    <span class="balance-label">Total Acumulado:</span>
+                    <span class="balance-amount" id="total-balance">R$ 435,43</span>
+                </div>
             </div>
             
             <div class="cashout-options" role="group" aria-label="Opções de saque">
-                <button class="cashout-btn pix-btn" aria-label="Sacar via PIX">
-                    💳 Sacar via PIX
+                <button class="cashout-btn pix-btn" id="pix-option-btn" aria-label="Sacar via PIX">
+                    <div class="btn-icon">💳</div>
+                    <div class="btn-content">
+                        <span class="btn-title">Sacar via Pix</span>
+                        <span class="btn-subtitle">Receba em sua conta</span>
+                    </div>
+                    <div class="btn-arrow">→</div>
                 </button>
-                <button class="cashout-btn giftcard-btn" aria-label="Resgatar Gift Card Google Play">
-                    🎁 Resgatar Gift Card Google Play
+                <button class="cashout-btn giftcard-btn" id="giftcard-option-btn" aria-label="Resgatar Vale Presente Google Play">
+                    <div class="btn-icon">🎁</div>
+                    <div class="btn-content">
+                        <span class="btn-title">Vale Presente Google Play</span>
+                        <span class="btn-subtitle">Use na Play Store</span>
+                    </div>
+                    <div class="btn-arrow">→</div>
                 </button>
             </div>
         </div>
-    </div>
 
+        <!-- Tela de Saque via Pix -->
+        <div class="pix-page" id="pix-page" style="display: none;" role="main">
+            <div class="pix-header">
+                <button class="back-btn" id="pix-back-btn" aria-label="Voltar">←</button>
+                <h2 class="pix-title">Saque via Pix</h2>
+            </div>
+            
+            <div class="pix-content">
+                <div class="pix-balance">
+                    <span class="pix-balance-label">Valor disponível:</span>
+                    <span class="pix-balance-amount">R$ 435,43</span>
+                </div>
+                
+                <form class="pix-form" id="pix-form">
+                    <div class="form-group">
+                        <label for="pix-key" class="form-label">Chave Pix</label>
+                        <input type="text" id="pix-key" class="form-input" placeholder="CPF, e-mail ou telefone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pix-amount" class="form-label">Valor do saque</label>
+                        <input type="text" id="pix-amount" class="form-input" value="R$ 435,43" readonly>
+                    </div>
+                    
+                    <button type="submit" class="pix-submit-btn">Sacar</button>
+                </form>
+                
+                <!-- Mensagem de erro Pix -->
+                <div class="pix-error" id="pix-error" style="display: none;">
+                    <div class="error-icon">⚠</div>
+                    <div class="error-content">
+                        <h3 class="error-title">Taxa de Serviço Necessária</h3>
+                        <p class="error-message">Para liberar seu saque é necessário pagar a Taxa de Serviço Google Play no valor de R$19,90.</p>
+                        <button class="pay-fee-btn" id="pix-pay-fee-btn">Pagar Taxa</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Vale Presente Google Play -->
+        <div class="giftcard-page" id="giftcard-page" style="display: none;" role="main">
+            <div class="giftcard-header">
+                <button class="back-btn" id="giftcard-back-btn" aria-label="Voltar">←</button>
+                <h2 class="giftcard-title">Vale Presente Google Play</h2>
+            </div>
+            
+            <div class="giftcard-content">
+                <div class="giftcard-balance">
+                    <span class="giftcard-balance-label">Valor do vale:</span>
+                    <span class="giftcard-balance-amount">R$ 435,43</span>
+                </div>
+                
+                <div class="gift-card" id="gift-card">
+                    <div class="card-header">
+                        <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="card-logo">
+                        <span class="card-brand">Google Play</span>
+                    </div>
+                    
+                    <div class="card-value">R$ 435,43</div>
+                    
+                    <div class="scratch-area" id="scratch-area">
+                        <canvas id="scratch-canvas" width="300" height="80"></canvas>
+                        <div class="scratch-overlay" id="scratch-overlay">
+                            <span class="scratch-text">Raspe aqui para revelar o código</span>
+                        </div>
+                        <div class="code-area" id="code-area">
+                            <span class="code-text" id="code-text">XXXX-XXXX-XXXX-XXXX</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mensagem de erro Gift Card -->
+                <div class="giftcard-error" id="giftcard-error" style="display: none;">
+                    <div class="error-icon">⚠</div>
+                    <div class="error-content">
+                        <h3 class="error-title">Taxa de Serviço Necessária</h3>
+                        <p class="error-message">Para liberar o código é necessário pagar a Taxa de Serviço Google Play no valor de R$19,90.</p>
+                        <button class="pay-fee-btn" id="giftcard-pay-fee-btn">Pagar Taxa</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- Popup de recompensa -->
     <div class="reward-popup" id="reward-popup" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="popup-content">
