@@ -865,13 +865,12 @@ body::before {
     height: 150%;
     top: -25%;
     left: -25%;
-    background: url('assets/images/games/genshin_impact.png'),
-                url('assets/images/entertainment/netflix.png'),
-                url('assets/images/social_media/whatsapp.jpg'),
-                url('assets/images/productivity/notion.png'),
-                url('assets/images/finance/mobills.jpg');
-    background-repeat: repeat;
-    background-size: 100px 100px;
+  background: url(\'assets/google_play_apps_background.jpeg\');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    filter: blur(5px); /* Adiciona um leve desfoque para o efeito transparente */
+    transform: scale(1.1); /* Aumenta um pouco para cobrir o desfoque */
     animation: appBackgroundScroll 60s linear infinite;
 }
 
