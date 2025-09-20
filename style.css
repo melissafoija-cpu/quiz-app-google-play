@@ -27,9 +27,28 @@ body {
     background: var(--background-dark);
     color: var(--text-primary);
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: hidden; /* Mantém o overflow-x hidden */
     position: relative;
     line-height: 1.5;
+}
+
+html, body {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: rgba(30, 35, 40, 0.95);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden; /* Mantém o overflow hidden para o container principal */
 }
 
 /* Fundo animado inspirado na Play Store */
@@ -72,7 +91,7 @@ body::before {
     border-left: 1px solid var(--border-color);
     border-right: 1px solid var(--border-color);
     position: relative;
-    overflow: hidden;
+    overflow: visible; /* Alterado para visible */
 }
 
 /* Header da Play Store */
@@ -911,12 +930,12 @@ body::before {
 
 /* Efeito de troféus caindo como chuva */
 .trophy-rain {
-    position: absolute;
+    position: fixed; /* Alterado para fixed para garantir que a animação não seja cortada por elementos pai */
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+    width: 100vw; /* Usar 100vw para cobrir toda a largura da viewport */
+    height: 100vh; /* Usar 100vh para cobrir toda a altura da viewport */
+    overflow: hidden; /* Manter hidden para o container da chuva de troféus */
     z-index: 0;
     pointer-events: none;
 }
@@ -946,12 +965,12 @@ body::before {
     }
 }@keyframes trophyFall {
     0% {
-        transform: translateY(-150px) rotate(0deg) scale(0.8);
+        transform: translateY(-20vh) rotate(0deg) scale(0.8);
         opacity: 0;
     }
     5% {
         opacity: 0.6;
-        transform: translateY(-100px) rotate(15deg) scale(1);
+        transform: translateY(-10vh) rotate(15deg) scale(1);
     }
     15% {
         transform: translateY(10vh) rotate(45deg) scale(1.1);
@@ -969,7 +988,7 @@ body::before {
         opacity: 0.6;
     }
     100% {
-        transform: translateY(calc(100vh + 150px)) rotate(360deg) scale(0.8);
+        transform: translateY(120vh) rotate(360deg) scale(0.8);
         opacity: 0;
     }
 }
