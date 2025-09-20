@@ -17,6 +17,25 @@
     <div class="app-container">
         <!-- Página Inicial (Tela de Verificação) -->
         <div class="welcome-page" id="welcome-page" role="main">
+            <!-- Efeito de tornado com apps no fundo -->
+            <div class="tornado-background">
+                <div class="app-tornado-item" style="--delay: 0s; --radius: 150px;">📱</div>
+                <div class="app-tornado-item" style="--delay: 0.5s; --radius: 180px;">🎮</div>
+                <div class="app-tornado-item" style="--delay: 1s; --radius: 120px;">📷</div>
+                <div class="app-tornado-item" style="--delay: 1.5s; --radius: 200px;">🎵</div>
+                <div class="app-tornado-item" style="--delay: 2s; --radius: 160px;">💬</div>
+                <div class="app-tornado-item" style="--delay: 2.5s; --radius: 140px;">📺</div>
+                <div class="app-tornado-item" style="--delay: 3s; --radius: 190px;">🛒</div>
+                <div class="app-tornado-item" style="--delay: 3.5s; --radius: 130px;">🏃</div>
+                <div class="app-tornado-item" style="--delay: 4s; --radius: 170px;">📚</div>
+                <div class="app-tornado-item" style="--delay: 4.5s; --radius: 210px;">🎨</div>
+                <div class="app-tornado-item" style="--delay: 5s; --radius: 155px;">⚡</div>
+                <div class="app-tornado-item" style="--delay: 5.5s; --radius: 185px;">🔧</div>
+                <div class="app-tornado-item" style="--delay: 6s; --radius: 125px;">🌟</div>
+                <div class="app-tornado-item" style="--delay: 6.5s; --radius: 195px;">🎯</div>
+                <div class="app-tornado-item" style="--delay: 7s; --radius: 165px;">🚀</div>
+            </div>
+            
             <div class="welcome-header">
                 <div class="welcome-logo">
                     <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="welcome-play-icon">
@@ -39,6 +58,18 @@
 
         <!-- Tela de Carregamento -->
         <div class="loading-page" id="loading-page" role="main" aria-hidden="true">
+            <!-- Partículas de celebração no fundo -->
+            <div class="celebration-particles">
+                <div class="particle" style="--delay: 0s; --x: 10%; --y: 20%;">🎉</div>
+                <div class="particle" style="--delay: 0.2s; --x: 80%; --y: 30%;">⭐</div>
+                <div class="particle" style="--delay: 0.4s; --x: 20%; --y: 70%;">🎊</div>
+                <div class="particle" style="--delay: 0.6s; --x: 90%; --y: 60%;">✨</div>
+                <div class="particle" style="--delay: 0.8s; --x: 30%; --y: 10%;">🌟</div>
+                <div class="particle" style="--delay: 1s; --x: 70%; --y: 80%;">💫</div>
+                <div class="particle" style="--delay: 1.2s; --x: 50%; --y: 40%;">🎈</div>
+                <div class="particle" style="--delay: 1.4s; --x: 15%; --y: 90%;">🎁</div>
+            </div>
+            
             <div class="loading-content">
                 <div class="loading-icon">
                     <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="loading-play-icon">
@@ -50,9 +81,18 @@
                     <div class="progress-fill" id="progress-fill"></div>
                 </div>
                 <div class="success-message" id="success-message" style="display: none;">
-                    <p>✅ Parabéns! Você foi selecionado para avaliar nossos apps.</p>
+                    <div class="success-animation">
+                        <div class="success-checkmark">✅</div>
+                        <div class="success-burst"></div>
+                    </div>
+                    <p class="success-text">Parabéns! Você foi selecionado para avaliar nossos apps.</p>
+                    <div class="reward-preview">
+                        <span class="reward-amount">R$ 435,43</span>
+                        <span class="reward-label">em recompensas aguardando!</span>
+                    </div>
                     <button class="advance-button" id="advance-button">
-                        Avançar
+                        <span class="button-text">Avançar</span>
+                        <span class="button-icon">🚀</span>
                     </button>
                 </div>
             </div>
