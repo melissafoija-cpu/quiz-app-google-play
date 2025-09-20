@@ -15,7 +15,7 @@ function showLoadingScreen() {
     const progressFill = document.getElementById('progress-fill');
     
     const progressInterval = setInterval(() => {
-        progress += Math.random() * 15 + 5; // Incremento aleatório entre 5-20%
+        progress += Math.random() * 10 + 3; // Incremento aleatório entre 3-13%
         if (progress > 100) progress = 100;
         
         if (progressFill) progressFill.style.width = progress + '%';
@@ -24,9 +24,9 @@ function showLoadingScreen() {
             clearInterval(progressInterval);
             setTimeout(() => {
                 showSuccessMessage();
-            }, 500);
+            }, 1000); // Aumentado para 1 segundo de pausa
         }
-    }, 200);
+    }, 300); // Aumentado para 300ms para tornar mais lento
 }
 
 // Função para mostrar a mensagem de sucesso
