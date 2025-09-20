@@ -1022,7 +1022,7 @@ body::before {
 }
 
 .welcome-title {
-    font-size: 36px; /* Aumentado o tamanho da fonte */
+    font-size: 48px; /* Aumentado o tamanho da fonte para ser maior */
     font-weight: 700;
     color: var(--text-primary);
     margin-bottom: 32px;
