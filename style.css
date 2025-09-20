@@ -925,13 +925,24 @@ body::before {
     position: absolute;
     top: 50%;
     left: 50%;
-    font-size: 24px;
     opacity: 0.3;
     animation: tornadoSpin 15s linear infinite;
     animation-delay: var(--delay);
     transform-origin: 0 0;
     filter: blur(1px);
     transition: all 0.3s ease;
+}
+
+.app-tornado-item img {
+    width: 40px; /* Tamanho dos ícones */
+    height: 40px;
+    border-radius: 20%; /* Borda arredondada para ícones */
+    object-fit: cover;
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 @keyframes tornadoSpin {
@@ -1181,12 +1192,22 @@ body::before {
     height: 80px;
     width: 80px;
     filter: drop-shadow(0 4px 12px rgba(52, 168, 83, 0.4));
-    animation: loadingRotate 2s linear infinite;
+    animation: loadingBlink 3s ease-in-out infinite;
 }
 
-@keyframes loadingRotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+@keyframes loadingBlink {
+    0%, 90% { 
+        opacity: 1;
+        transform: scale(1);
+    }
+    95% { 
+        opacity: 0.3;
+        transform: scale(0.95);
+    }
+    100% { 
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .loading-text {
