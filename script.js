@@ -519,14 +519,15 @@ function backToCashout() {
     resetGiftcardForm();
 }
 
-// Função para processar o saque via Pix
-function processPixWithdrawal(event) {
-    event.preventDefault();
+// Função para processar saque via Pix
+function processPixWithdrawal(e) {
+    e.preventDefault();
     
-    const pixKey = document.getElementById('pix-key').value.trim();
+    const pixKey = document.getElementById('pix-key').value;
+    const pixAmount = document.getElementById('pix-amount').value;
     
-    if (!pixKey) {
-        alert('Por favor, insira uma chave Pix válida.');
+    if (!pixKey.trim()) {
+        alert('Por favor, insira sua chave Pix.');
         return;
     }
     
@@ -534,15 +535,6 @@ function processPixWithdrawal(event) {
     setTimeout(() => {
         showPixError();
     }, 1000);
-}
-
-// Função para mostrar erro do Pix
-function showPixError() {
-    const pixError = document.getElementById('pix-error');
-    if (pixError) {
-        pixError.style.display = 'block';
-        pixError.scrollIntoView({ behavior: 'smooth' });
-    }
 }
 
 // Função para resetar o formulário Pix
@@ -690,24 +682,89 @@ function generateGiftCardCode() {
     const codeText = document.getElementById('code-text');
     if (!codeText) return;
     
-    // Gerar código aleatório
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    // Gerar código aleatório mais realista com letras e números
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const numbers = '0123456789';
+    const allChars = letters + numbers;
+    
     let code = '';
-    for (let i = 0; i < 16; i++) {
-        if (i > 0 && i % 4 === 0) code += '-';
-        code += chars.charAt(Math.floor(Math.random() * chars.length));
+    
+    // Gerar 4 blocos de 4 caracteres cada
+    for (let block = 0; block < 4; block++) {
+        if (block > 0) code += '-';
+        
+        for (let i = 0; i < 4; i++) {
+            // Alternar entre letras e números para parecer mais real
+            if (Math.random() > 0.5) {
+                code += letters.charAt(Math.floor(Math.random() * letters.length));
+            } else {
+                code += numbers.charAt(Math.floor(Math.random() * numbers.length));
+            }
+        }
     }
     
-    codeText.textContent = code;
+    // Animar a revelação do código caractere por caractere
+    let currentIndex = 0;
+    const finalCode = code;
+    const animationInterval = setInterval(() => {
+        let displayCode = '';
+        for (let i = 0; i < finalCode.length; i++) {
+            if (i <= currentIndex) {
+                displayCode += finalCode[i];
+            } else {
+                // Mostrar caracteres aleatórios para os não revelados
+                if (finalCode[i] === '-') {
+                    displayCode += '-';
+                } else {
+                    displayCode += allChars.charAt(Math.floor(Math.random() * allChars.length));
+                }
+            }
+        }
+        
+        codeText.textContent = displayCode;
+        currentIndex++;
+        
+        if (currentIndex >= finalCode.length) {
+            clearInterval(animationInterval);
+            codeText.textContent = finalCode;
+        }
+    }, 100);
 }
 
-// Função para mostrar erro do gift card
+// Função para mostrar erro do Pix com pop-up animado
+function showPixError() {
+    showAnimatedTaxPopup();
+}
+
+// Função para mostrar erro do gift card com pop-up animado
 function showGiftcardError() {
-    const giftcardError = document.getElementById('giftcard-error');
-    if (giftcardError) {
-        giftcardError.style.display = 'block';
-        giftcardError.scrollIntoView({ behavior: 'smooth' });
+    showAnimatedTaxPopup();
+}
+
+// Função para mostrar o pop-up de taxa animado
+function showAnimatedTaxPopup() {
+    const popup = document.getElementById('animated-tax-popup');
+    if (popup) {
+        popup.classList.add('show');
+        
+        // Adicionar som de alerta (opcional)
+        playAlertSound();
     }
+}
+
+// Função para esconder o pop-up de taxa animado
+function hideAnimatedTaxPopup() {
+    const popup = document.getElementById('animated-tax-popup');
+    if (popup) {
+        popup.classList.remove('show');
+    }
+}
+
+// Função para tocar som de alerta (opcional)
+function playAlertSound() {
+    // Implementar som de alerta se necessário
+    // const audio = new Audio('assets/alert-sound.mp3');
+    // audio.play().catch(e => console.log('Could not play sound'));
 }
 
 // Função para redirecionar para pagamento de taxa
@@ -750,8 +807,20 @@ document.addEventListener('DOMContentLoaded', function() {
     // Botões de pagar taxa
     const pixPayFeeBtn = document.getElementById('pix-pay-fee-btn');
     const giftcardPayFeeBtn = document.getElementById('giftcard-pay-fee-btn');
+    const animatedPayFeeBtn = document.getElementById('animated-pay-fee-btn');
     
     if (pixPayFeeBtn) pixPayFeeBtn.addEventListener('click', redirectToPayment);
     if (giftcardPayFeeBtn) giftcardPayFeeBtn.addEventListener('click', redirectToPayment);
+    if (animatedPayFeeBtn) animatedPayFeeBtn.addEventListener('click', redirectToPayment);
+    
+    // Fechar pop-up animado ao clicar fora
+    const animatedTaxPopup = document.getElementById('animated-tax-popup');
+    if (animatedTaxPopup) {
+        animatedTaxPopup.addEventListener('click', (e) => {
+            if (e.target === animatedTaxPopup) {
+                hideAnimatedTaxPopup();
+            }
+        });
+    }
 });
 

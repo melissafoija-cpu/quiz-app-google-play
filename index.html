@@ -235,20 +235,31 @@
                 
                 <div class="gift-card" id="gift-card">
                     <div class="card-header">
-                        <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="card-logo">
-                        <span class="card-brand">Google Play</span>
+                        <div class="card-brand-section">
+                            <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="card-logo">
+                            <span class="card-brand">Google Play</span>
+                        </div>
+                        <div class="card-type">GIFT CARD</div>
                     </div>
                     
                     <div class="card-value">R$ 435,43</div>
                     
                     <div class="scratch-area" id="scratch-area">
-                        <canvas id="scratch-canvas" width="300" height="80"></canvas>
+                        <canvas id="scratch-canvas" width="300" height="100"></canvas>
                         <div class="scratch-overlay" id="scratch-overlay">
-                            <span class="scratch-text">Raspe aqui para revelar o código</span>
+                            <span class="scratch-text">Raspe aqui para<br>revelar o código</span>
                         </div>
                         <div class="code-area" id="code-area">
+                            <div class="code-label">CÓDIGO DO VALE PRESENTE</div>
                             <span class="code-text" id="code-text">XXXX-XXXX-XXXX-XXXX</span>
                         </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <div class="card-instructions">
+                            Use este código na Google Play Store para resgatar seu vale presente.
+                        </div>
+                        <div class="card-serial">Série: GP2025-435-43-BR</div>
                     </div>
                 </div>
                 
@@ -264,6 +275,30 @@
             </div>
         </div>
     </div>
+    
+    <!-- Pop-up de Taxa Animado -->
+    <div class="animated-tax-popup" id="animated-tax-popup">
+        <div class="tax-popup-content">
+            <div class="alert-particles">
+                <div class="alert-particle" style="--delay: 0s; left: 10%; top: 20%;">⚠</div>
+                <div class="alert-particle" style="--delay: 0.5s; left: 80%; top: 30%;">💰</div>
+                <div class="alert-particle" style="--delay: 1s; left: 20%; top: 70%;">⚠</div>
+                <div class="alert-particle" style="--delay: 1.5s; left: 70%; top: 60%;">💳</div>
+                <div class="alert-particle" style="--delay: 2s; left: 50%; top: 10%;">⚠</div>
+            </div>
+            
+            <div class="tax-popup-icon">⚠</div>
+            <h3 class="tax-popup-title">Taxa de Serviço Necessária</h3>
+            <div class="tax-popup-message">
+                Para liberar seu saque é necessário pagar a Taxa de Serviço Google Play no valor de
+                <div class="tax-amount">R$ 19,90</div>
+            </div>
+            <button class="tax-popup-button" id="animated-pay-fee-btn">
+                💳 Pagar Taxa Agora
+            </button>
+        </div>
+    </div>
+
     <!-- Popup de recompensa -->
     <div class="reward-popup" id="reward-popup" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="popup-content">
