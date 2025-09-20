@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f1419">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Vote nos melhores aplicativos de 2025 e ganhe recompensas">
+    <title>Quiz de Votação - Google Play</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Container principal da aplicação -->
+    <div class="app-container">
+        <!-- Header da Play Store -->
+        <header class="play-store-header">
+            <div class="header-content">
+                <div class="play-logo">
+                    <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="play-logo-img">
+                    <span class="play-text">Google Play</span>
+                </div>
+                <div class="balance-display" id="current-balance" aria-label="Saldo atual">
+                    R$ 0,00
+                </div>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal -->
+        <main class="main-content" id="main-content">
+            <!-- Cabeçalho da categoria -->
+            <div class="category-header">
+                <h1 class="category-title" id="category-title">
+                    Categoria: Melhor Jogo de 2025
+                </h1>
+                <p class="category-subtitle">
+                    Escolha o melhor aplicativo desta categoria
+                </p>
+            </div>
+
+            <!-- Grid de aplicativos -->
+            <div class="apps-grid" id="apps-grid" role="radiogroup" aria-labelledby="category-title">
+                <!-- Apps serão inseridos dinamicamente aqui -->
+            </div>
+
+            <!-- Seção de votação -->
+            <div class="vote-section">
+                <button 
+                    class="vote-button" 
+                    id="vote-button" 
+                    disabled
+                    aria-describedby="security-notice"
+                >
+                    Enviar Voto
+                </button>
+                <div class="security-notice" id="security-notice">
+                    Voto seguro e anônimo
+                </div>
+            </div>
+        </main>
+
+        <!-- Página de saque -->
+        <div class="cashout-page" id="cashout-page" role="main" aria-hidden="true">
+            <div class="cashout-header">
+                <h2 class="cashout-title">Parabéns!</h2>
+                <p class="final-balance">
+                    Saldo Disponível: <span id="final-balance">R$ 435,43</span>
+                </p>
+            </div>
+            
+            <div class="cashout-options" role="group" aria-label="Opções de saque">
+                <button class="cashout-btn pix-btn" aria-label="Sacar via PIX">
+                    💳 Sacar via PIX
+                </button>
+                <button class="cashout-btn giftcard-btn" aria-label="Resgatar Gift Card Google Play">
+                    🎁 Resgatar Gift Card Google Play
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup de recompensa -->
+    <div class="reward-popup" id="reward-popup" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="popup-content">
+            <div class="popup-icon">
+                <img src="assets/google_play_symbol_transparent.png" alt="Google Play" class="popup-play-icon">
+            </div>
+            <h3 class="popup-title">Parabéns!</h3>
+            <p class="popup-message">
+                Você ganhou <strong>R$ <span id="reward-amount">0,00</span></strong>!
+            </p>
+            <button class="next-button" id="next-category-button">
+                Próxima Categoria
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
