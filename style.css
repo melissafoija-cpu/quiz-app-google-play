@@ -2461,3 +2461,20 @@ body::before {
     letter-spacing: 1px;
 }
 
+
+
+.limited-participation {
+    font-weight: 600;
+    color: var(--warning-color);
+    text-shadow: 0 0 8px rgba(255, 200, 0, 0.4);
+    animation: pulseWarning 1.5s infinite alternate;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+@keyframes pulseWarning {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.05); opacity: 0.8; }
+}
+
+
