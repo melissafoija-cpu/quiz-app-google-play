@@ -932,36 +932,19 @@ body::before {
     transition: all 0.3s ease;
     z-index: 1;
 }
-
 .trophy-item img {
-    width: 60px; /* Aumentado de 30px para 60px */
-    height: 60px; /* Aumentado de 30px para 60px */
-    max-width: 10vw; /* Limita a largura máxima em relação à viewport */
-    max-height: 10vw; /* Limita a altura máxima em relação à viewport */
-    object-fit: contain;
+    width: 100%;
+    height: auto;
+    max-width: 60px; /* Ajustado para 60px */
     display: block;
     filter: drop-shadow(0 4px 8px rgba(255, 193, 7, 0.5));
 }
 
-@media (max-width: 768px) {
-    .trophy-item img {
-        width: 40px; /* Reduz o tamanho para mobile */
-        height: 40px; /* Reduz o tamanho para mobile */
-        max-width: 15vw; /* Ajuste para telas menores */
-        max-height: 15vw; /* Ajuste para telas menores */
-    }
-}
-
 @media (max-width: 480px) {
     .trophy-item img {
-        width: 30px; /* Reduz ainda mais para telas muito pequenas */
-        height: 30px; /* Reduz ainda mais para telas muito pequenas */
-        max-width: 20vw; /* Ajuste para telas muito pequenas */
-        max-height: 20vw; /* Ajuste para telas muito pequenas */
+        max-width: 35px; /* Reduzido para 35px para mobile */
     }
-}
-
-@keyframes trophyFall {
+}@keyframes trophyFall {
     0% {
         transform: translateY(-150px) rotate(0deg) scale(0.8);
         opacity: 0;
